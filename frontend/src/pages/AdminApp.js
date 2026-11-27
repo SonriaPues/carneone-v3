@@ -7,6 +7,7 @@ import Inventario from './admin/Inventario';
 import Equipo from './admin/Equipo';
 import MenuDia from './admin/MenuDia';
 import Prediccion from './admin/Prediccion';
+import Microservicios from './admin/Microservicios';
 
 const SECCIONES = [
   { id: 'resumen', texto: 'Resumen', icono: 'grafica', Comp: Resumen },
@@ -14,6 +15,7 @@ const SECCIONES = [
   { id: 'equipo', texto: 'Equipo', icono: 'usuarios', Comp: Equipo },
   { id: 'menu', texto: 'Menú del día', icono: 'menu', Comp: MenuDia },
   { id: 'prediccion', texto: 'Predicción', icono: 'cerebro', Comp: Prediccion },
+  { id: 'microservicios', texto: 'Microservicios', icono: 'red', Comp: Microservicios },
 ];
 
 const leerSeccion = () => { try { return localStorage.getItem('carneone_admin_tab') || 'resumen'; } catch { return 'resumen'; } };

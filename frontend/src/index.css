@@ -328,3 +328,71 @@ select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xml
   .cuenta{position:static}
 }
 .salir-movil{display:none}
+
+/* ── Topología de microservicios (panel admin) ── */
+.topo{--t-fondo:#0B1622;--t-borde:rgba(255,255,255,.1);--t-gris:#8FA3B8;--t-texto:#D6E2EE;background:var(--t-fondo);color:var(--t-texto);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 64px)}
+.topo-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.topo-gris{color:var(--t-gris)}
+.topo-mayus{text-transform:uppercase;letter-spacing:1px;font-size:11px}
+.topo-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--t-borde)}
+.topo-titulo{font-size:19px;font-weight:800;color:#fff;margin:2px 0}
+.topo-insignias{display:flex;gap:8px;flex-wrap:wrap}
+.topo-insignia{border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:4px 8px}
+.topo-insignia.dorada{border-color:rgba(246,194,32,.45);color:var(--d300)}
+.topo-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 20px;border-bottom:1px solid var(--t-borde);font-size:12px}
+.topo-chip{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:6px;padding:4px 8px;font-size:12px;color:var(--t-texto)}
+.topo-chip.apagado{opacity:.4;border-color:var(--t-borde)}
+.topo-chip.activo{border-color:var(--d400);color:var(--d300);background:rgba(246,194,32,.08)}
+.topo-raya{display:inline-block;width:16px;height:3px;border-radius:2px;flex-shrink:0}
+.topo-leyenda{margin-left:auto;display:flex;gap:12px;color:var(--t-gris)}
+.topo-leyenda span{display:inline-flex;align-items:center;gap:5px}
+.topo-punto{display:inline-block;width:8px;height:8px;border-radius:50%}
+.topo-cuerpo{display:grid;grid-template-columns:1fr;flex:1;min-height:0}
+@media (min-width:1100px){.topo-cuerpo{grid-template-columns:1fr 380px}}
+.topo-lienzo{position:relative;min-height:440px}
+.topo-svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none}
+.topo-svg:active{cursor:grabbing}
+.topo-ayuda{position:absolute;left:12px;bottom:8px;color:#6B7A8C;font-size:11px;pointer-events:none}
+.topo-btn{background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;font-size:12.5px;color:var(--t-texto);text-align:left}
+.topo-btn:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.topo-btn.dorado{border-color:rgba(246,194,32,.45);color:var(--d300)}
+.topo-btn.dorado:hover:not(:disabled){background:rgba(246,194,32,.1)}
+.topo-restablecer{position:absolute;top:10px;right:12px;background:var(--t-fondo)}
+.topo-lado{border-top:1px solid var(--t-borde);padding:14px 16px;font-size:13px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 230px);overflow-y:auto}
+@media (min-width:1100px){.topo-lado{border-top:0;border-left:1px solid var(--t-borde)}}
+.topo-pestanas{display:flex;gap:4px;border-bottom:1px solid var(--t-borde)}
+.topo-pestanas button{background:transparent;border:0;border-bottom:2px solid transparent;padding:6px 10px;font-size:13px;color:var(--t-gris)}
+.topo-pestanas button.activa{color:#fff;border-bottom-color:var(--d400)}
+.topo-pila{display:flex;flex-direction:column;gap:12px;line-height:1.45}
+.topo-h2{font-size:18px;font-weight:800;color:#fff}
+.topo-datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.topo-datos div{border:1px solid var(--t-borde);border-radius:8px;padding:6px 8px}
+.topo-datos dt{color:#6B7A8C}
+.topo-datos dd{color:#fff}
+.topo-bloque h3{margin-bottom:4px}
+.topo-bloque ul{padding-left:16px;display:flex;flex-direction:column;gap:3px}
+.topo-conexiones{list-style:none;padding:0!important}
+.topo-conexiones button{display:flex;width:100%;align-items:center;gap:8px;background:transparent;border:0;border-radius:6px;padding:5px 6px;text-align:left;font-family:ui-monospace,monospace;font-size:12px;color:var(--t-texto)}
+.topo-conexiones button:hover,.topo-conexiones button.abierta{background:rgba(255,255,255,.08);color:#fff}
+.topo-por{margin:4px 0 8px 22px;padding-left:10px;border-left:1px solid rgba(255,255,255,.15);display:flex;flex-direction:column;gap:6px;font-size:12.5px}
+.topo-svcs{display:flex;flex-wrap:wrap;gap:6px}
+.topo-eps{list-style:none;display:flex;flex-direction:column;gap:4px}
+.topo-eps>li{border:1px solid var(--t-borde);border-radius:8px}
+.topo-eps>li.abierto{border-color:rgba(246,194,32,.4)}
+.topo-ep{display:flex;width:100%;align-items:center;gap:8px;background:transparent;border:0;padding:7px 8px;text-align:left;color:var(--t-texto)}
+.topo-ep:hover{background:rgba(255,255,255,.05)}
+.topo-metodo{font-family:ui-monospace,monospace;font-size:10.5px;font-weight:700;border:1px solid;border-radius:4px;padding:1px 5px;min-width:52px;text-align:center;flex-shrink:0}
+.topo-ruta{word-break:break-all}
+.topo-ep-det{padding:4px 10px 10px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.topo-flujos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.topo-control{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--t-borde)}
+.topo-control select{margin-left:6px;background:var(--t-fondo);border:1px solid rgba(255,255,255,.2);border-radius:6px;color:var(--t-texto);padding:3px 6px}
+.topo-consola{border-top:1px solid var(--t-borde);background:#070F18}
+.topo-consola-cab{display:flex;justify-content:space-between;padding:6px 20px;color:#6B7A8C;font-size:11px}
+.topo-consola-cab button{background:transparent;border:0;color:#6B7A8C;margin-left:14px;font-size:11px}
+.topo-consola-cab button:hover{color:#fff}
+.topo-consola-cuerpo{height:180px;overflow-y:auto;padding:0 20px 12px;line-height:1.6}
+.topo-log.ok{color:#3DD68C}.topo-log.error{color:#F26D6D}.topo-log.titulo{color:var(--d300)}.topo-log.info{color:#C2D0DE}
+.topo-hora{color:#56677A}
+@keyframes topo-flujo{to{stroke-dashoffset:-18}}
+.topo-flujo{stroke-dasharray:6 3;animation:topo-flujo .6s linear infinite}
